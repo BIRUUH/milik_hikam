@@ -1,0 +1,463 @@
+/* ===================================
+   APLIKASI KASIR - STYLE CSS
+   Project JavaScript Kelas XI RPL
+   =================================== */
+
+/* Reset dan Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f9f8;
+    color: #1a3a3a;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Container Utama */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+    color: white;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(13, 148, 136, 0.3);
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Info Banner - Promo & PPN */
+.info-banner {
+    display: flex;
+    gap: 16px;
+}
+
+.info-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.info-item.promo {
+    border-left: 4px solid #16a34a;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+}
+
+.info-item.ppn {
+    border-left: 4px solid #0d9488;
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+}
+
+.info-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.info-item.promo .info-icon {
+    background: #16a34a;
+    color: white;
+}
+
+.info-item.ppn .info-icon {
+    background: #0d9488;
+    color: white;
+}
+
+.info-text strong {
+    display: block;
+    font-size: 0.95rem;
+    color: #1a3a3a;
+    margin-bottom: 2px;
+}
+
+.info-text p {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin: 0;
+}
+
+/* Card Style */
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0f2f1;
+}
+
+.card h2 {
+    font-size: 1.25rem;
+    color: #0d9488;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e0f2f1;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1a3a3a;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0f2f1;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+/* Button Styles */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+    color: white;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0b7c72 0%, #0d9488 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.4);
+}
+
+.btn-secondary {
+    background: #f0f9f8;
+    color: #0d9488;
+    border: 2px solid #0d9488;
+}
+
+.btn-secondary:hover {
+    background: #e0f2f1;
+}
+
+.btn-danger {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 8px 12px;
+    font-size: 0.875rem;
+}
+
+.btn-danger:hover {
+    background: #fecaca;
+}
+
+/* Table Styles */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #f0f9f8;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e0f2f1;
+}
+
+th {
+    font-weight: 600;
+    color: #0d9488;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+}
+
+td {
+    font-size: 0.95rem;
+}
+
+tbody tr:hover {
+    background: #f8fffe;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #64748b;
+}
+
+.empty-state.hidden {
+    display: none;
+}
+
+/* Summary Section */
+.summary-details {
+    background: #f8fffe;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 1rem;
+}
+
+.summary-row.discount {
+    color: #16a34a;
+}
+
+.summary-row.total {
+    border-top: 2px solid #e0f2f1;
+    margin-top: 10px;
+    padding-top: 16px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0d9488;
+}
+
+.discount-info {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.action-buttons .btn {
+    flex: 1;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-top: 24px;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 400px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-buttons .btn {
+    flex: 1;
+}
+
+/* Struk Styles */
+.struk {
+    font-family: 'Courier New', monospace;
+    background: #fafafa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+}
+
+.struk-header {
+    text-align: center;
+    border-bottom: 1px dashed #999;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+.struk-header h3 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+.struk-header p {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.struk-items {
+    margin-bottom: 12px;
+}
+
+.struk-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 4px 0;
+}
+
+.struk-item-detail {
+    font-size: 0.75rem;
+    color: #666;
+    padding-left: 10px;
+}
+
+.struk-summary {
+    border-top: 1px dashed #999;
+    padding-top: 12px;
+}
+
+.struk-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 4px 0;
+}
+
+.struk-row.total {
+    font-weight: bold;
+    font-size: 1rem;
+    border-top: 1px dashed #999;
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+.struk-footer {
+    text-align: center;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed #999;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        padding: 12px;
+    }
+
+    .header {
+        padding: 20px 16px;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .info-banner {
+        flex-direction: column;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+}

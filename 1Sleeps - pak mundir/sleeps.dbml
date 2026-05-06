@@ -1,0 +1,80 @@
+﻿// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+
+Table admins {
+  id int [primary key, increment]
+  name varchar(20)
+  password varchar(255)
+}
+
+Table users {
+  id int [primary key, increment]
+  name varchar(20)
+  email varchar(50) [unique]
+  password varchar(255)
+  created_at timestamp
+}
+
+Table products {
+  id int [primary key, increment]
+  name varchar(100)
+  details varchar(500)
+  price int
+  image_01 varchar(100)
+  image_02 varchar(100)
+  image_03 varchar(100)
+  created_at timestamp
+}
+
+Table cart {
+  id int [primary key, increment]
+  user_id int
+  pid int
+  name varchar(100)
+  price int
+  quantity int
+  image varchar(100)
+  added_at timestamp
+}
+
+Table wishlist {
+  id int [primary key, increment]
+  user_id int
+  pid int
+  name varchar(100)
+  price int
+  image varchar(100)
+  added_at timestamp
+}
+
+Table orders {
+  id int [primary key, increment]
+  user_id int
+  name varchar(20)
+  number varchar(20)
+  email varchar(50)
+  method varchar(50)
+  address varchar(500)
+  total_products varchar(1000)
+  total_price int
+  placed_on date
+  payment_status varchar(20)
+  created_at timestamp
+}
+
+Table messages {
+  id int [primary key, increment]
+  user_id int
+  name varchar(100)
+  email varchar(100)
+  number varchar(20)
+  message varchar(500)
+  created_at timestamp
+}
+
+Ref: cart.user_id > users.id [delete: cascade]
+Ref: cart.pid > products.id [delete: cascade]
+Ref: wishlist.user_id > users.id [delete: cascade]
+Ref: wishlist.pid > products.id [delete: cascade]
+Ref: orders.user_id > users.id [delete: cascade]
+Ref: messages.user_id > users.id [delete: set null]

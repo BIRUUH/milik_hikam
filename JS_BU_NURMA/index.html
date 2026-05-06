@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Kasir - Project JavaScript Kelas XI RPL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Aplikasi Kasir</h1>
+            <p>Project JavaScript - Kelas XI RPL</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Info Promo dan PPN -->
+            <section class="info-banner">
+                <div class="info-item promo">
+                    <span class="info-icon">%</span>
+                    <div class="info-text">
+                        <strong>Promo Diskon 10%</strong>
+                        <p>Untuk belanja di atas Rp 100.000</p>
+                    </div>
+                </div>
+                <div class="info-item ppn">
+                    <span class="info-icon">i</span>
+                    <div class="info-text">
+                        <strong>PPN 11%</strong>
+                        <p>Dikenakan pada semua transaksi</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Form Input Barang -->
+            <section class="card form-section">
+                <h2>Input Barang</h2>
+                <form id="formBarang">
+                    <div class="form-group">
+                        <label for="namaBarang">Nama Barang</label>
+                        <input type="text" id="namaBarang" placeholder="Masukkan nama barang" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hargaBarang">Harga (Rp)</label>
+                            <input type="number" id="hargaBarang" placeholder="0" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jumlahBarang">Jumlah</label>
+                            <input type="number" id="jumlahBarang" placeholder="1" min="1" value="1" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Tambah Barang</button>
+                </form>
+            </section>
+
+            <!-- Daftar Belanja -->
+            <section class="card list-section">
+                <h2>Daftar Belanja</h2>
+                <div class="table-container">
+                    <table id="tabelBelanja">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Barang</th>
+                                <th>Harga</th>
+                                <th>Jumlah</th>
+                                <th>Subtotal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="daftarBelanja">
+                            <!-- Data akan ditampilkan di sini -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="emptyState" class="empty-state">
+                    <p>Belum ada barang dalam daftar belanja</p>
+                </div>
+            </section>
+
+            <!-- Total dan Aksi -->
+            <section class="card summary-section">
+                <h2>Ringkasan Pembayaran</h2>
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">Rp 0</span>
+                    </div>
+                    <div class="summary-row discount" id="diskonRow" style="display: none;">
+                        <span>Diskon 10%</span>
+                        <span id="diskon">- Rp 0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>PPN 11%</span>
+                        <span id="pajak">Rp 0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total Bayar</span>
+                        <span id="totalBayar">Rp 0</span>
+                    </div>
+                </div>
+                <p class="discount-info">* Diskon 10% untuk belanja di atas Rp 100.000</p>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="resetSemua()">Reset Semua</button>
+                    <button class="btn btn-primary" id="btnCetakStruk" onclick="cetakStruk()" disabled>Cetak Struk</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Dibuat untuk Project JavaScript Kelas XI RPL</p>
+        </footer>
+    </div>
+
+    <!-- Modal Struk -->
+    <div id="modalStruk" class="modal">
+        <div class="modal-content">
+            <div class="struk" id="struk">
+                <!-- Struk akan ditampilkan di sini -->
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="tutupStruk()">Tutup</button>
+                <button class="btn btn-primary" onclick="simpanPDF()">Save as PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
